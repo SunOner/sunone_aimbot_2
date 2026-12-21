@@ -16,6 +16,13 @@
 
 ---
 
+> [!IMPORTANT]
+> using this in online games with major anticheats can get your account banned
+>
+> the default `WIN32` input method moves the mouse with `SendInput` from user mode. every event it sends carries the [LLMHF_INJECTED](https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-msllhookstruct) flag which any low level mouse hook can see. no amount of config tuning hides it. so if you care about detection, dont use `WIN32`. see [Input Methods](docs/guides/input-methods.md) for alternatives
+
+---
+
 # Ready-to-Use Builds (Recommended)
 
 **You do NOT need to compile anything if you just want to use the aimbot!**
@@ -25,7 +32,6 @@ Precompiled `.exe` builds are provided for both CUDA (NVIDIA only) and DirectML 
 	* Pre-built binaries can be downloaded from the [Discord server](https://discord.gg/37WVp6sNEh) in the **pre-releases** channel.
 
 ---
-
 
 ### DirectML (DML) Build — Universal (All GPUs)
 
