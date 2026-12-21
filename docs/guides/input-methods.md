@@ -11,7 +11,7 @@ Razer and Teensy do not fall back to another method when unavailable. Device par
 ## detection notes
 
 - WIN32 uses `SendInput`. windows marks every event it generates with `LLMHF_INJECTED` (and `LLMHF_LOWER_IL_INJECTED` if the sender runs at a lower integrity level). anticheat software can check these flags trivially, so treat win32 as detectable no matter how smoothing, fov or speed are configured
-- GHUB falls back to the same `SendInput` path if `ghub_mouse.dll` is missing or `mouse_open` fails, without switching methods. check the console logs to make sure the ghub path actually opened
+- GHUB silently falls back to `SendInput` if `ghub_mouse.dll` is missing or its `mouse_open` fails. it still reports itself as connected (`[Mouse] Using GHUB input.`), and when the dll loads but `mouse_open` fails there is no log message at all. so treat ghub as win32 unless you have confirmed the ghub driver path is working
 - driver and hardware methods (RAZER, ARDUINO, RP2350, TEENSY41, TEENSY41_HID, KMBOX_NET, KMBOX_A, MAKCU) dont set the injected flag, but they are not undetectable. vendor drivers and devices can be fingerprinted (for example by USB VID/PID or a known driver), and aim behaviour itself can be flagged
 
 ## When WIN32 Does Not Move In Game
